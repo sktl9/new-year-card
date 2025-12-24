@@ -1,0 +1,179 @@
+:root {
+  --bg-1: #445a86;
+  --bg-2: #a7c2f0;
+  --accent: #9ae6ff;
+  --accent-2: #ffe08a;
+  --text: #eef4ff;
+  --muted: #cdd9ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, #1a2e57 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  min-height: 100svh;
+}
+
+.card {
+  width: min(92vw, 720px);
+  backdrop-filter: blur(6px) saturate(120%);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px 28px 24px;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: center;
+  align-self: center;
+}
+
+.badge {
+  display: inline-block;
+  color: #0b1220;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 14px 0 6px;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2.4vw, 16px);
+}
+
+.card__body {
+  margin-top: 18px;
+  font-size: clamp(16px, 2.6vw, 18px);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.card__footer {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.signature span {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .card {
+    padding: 36px 40px 30px;
+  }
+}
+
+/* Lightweight pure-CSS snowfall */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(2px 2px at 20px 20px, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(3px 3px at 120px 40px, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 220px 80px, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 60px 140px, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(3px 3px at 200px 160px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(2px 2px at 300px 100px, rgba(255, 255, 255, 0.9) 50%, transparent 51%);
+  background-size:
+    300px 300px,
+    400px 400px,
+    500px 500px,
+    340px 340px,
+    460px 460px,
+    520px 520px;
+  animation: snowfall 18s linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    background-position:
+      0 1000px,
+      0 900px,
+      0 800px,
+      0 1100px,
+      0 1000px,
+      0 1200px;
+  }
+}
+
+
+/* Sticker placement: small and pinned to bottom-left */
+.sticker {
+  position: static;
+  width: 120px;
+  margin: 24px 0 16px;
+}
+
+.sticker .tenor-gif-embed {
+  width: 100% !important;
+  max-width: 100%;
+  background: transparent !important;
+}
+
+.sticker iframe {
+  background: transparent !important;
+}
+
+/* Optional local transparent image (if provided) */
+.sticker-img {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+
+/* Flags row above the card */
+.flags {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 24px 0 12px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+
+.flags img {
+  height: 48px;
+  width: auto;
+  display: block;
+  border-radius: 3px;
+  transform-origin: center center;
+}
+
+.flags img:nth-child(1) {
+  transform: rotate(-20deg);
+}
+
+.flags img:nth-child(2) {
+  transform: rotate(20deg);
+  height: 40px;
+}
+
